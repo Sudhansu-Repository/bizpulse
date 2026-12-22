@@ -1,0 +1,26 @@
+{
+  "name": "bizpulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BizPulse — a business intelligence reporting workspace: connected data, configurable metrics, role-based dashboards, NLQ, exports and scheduled report delivery.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w server && npm run build -w web",
+    "test": "npm run test -w server",
+    "seed": "npm run seed -w server",
+    "migrate": "npm run migrate -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "license": "MIT"
+}
